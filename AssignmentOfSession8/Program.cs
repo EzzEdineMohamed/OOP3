@@ -1,4 +1,8 @@
-﻿namespace AssignmentOfSession8
+﻿using AssignmentOfSession6.Smart_Delivery_Management_System;
+using AssignmentOfSession7.Smart_Delivery_Management_System;
+using AssignmentOfSession8.Smart_Delivery_Management_System;
+
+namespace AssignmentOfSession8
 {
     internal class Program
     {
@@ -24,6 +28,145 @@
             #endregion
 
             #endregion
+
+            Driver driver = new Driver()
+            {
+                DriverId = 1,
+                FullName = "Ezz",
+                PhoneNumber = "01014146171"
+            };
+
+            DeliveryCenter deliveryCenter = new DeliveryCenter();
+
+            deliveryCenter.Driver = driver;
+
+
+            Console.WriteLine();
+            Console.WriteLine("========================================");
+            Console.WriteLine("          Standard Shipment");
+            Console.WriteLine("========================================");
+
+            DeliveryAddress deliveryAddress1 =
+                new DeliveryAddress("Cairo", "Tahrir Street", 15);
+
+            StandardShipment standardShipment =
+                new StandardShipment(
+                    "SH-101",
+                    "Laptop",
+                    3,
+                    100,
+                    deliveryAddress1
+                );
+
+
+            Console.WriteLine();
+            Console.WriteLine("========================================");
+            Console.WriteLine("           Express Shipment");
+            Console.WriteLine("========================================");
+
+            DeliveryAddress deliveryAddress2 =
+                new DeliveryAddress("Cairo", "Nasr City", 20);
+
+            ExpressShipment expressShipment =
+                new ExpressShipment(
+                    "EX-202",
+                    "Mobile Phone",
+                    2,
+                    80,
+                    deliveryAddress2,
+                    30
+                );
+
+
+            Console.WriteLine();
+            Console.WriteLine("========================================");
+            Console.WriteLine("        International Shipment");
+            Console.WriteLine("========================================");
+
+            DeliveryAddress deliveryAddress3 =
+                new DeliveryAddress("Cairo", "Heliopolis", 25);
+
+            InternationalShipment internationalShipment =
+                new InternationalShipment(
+                    "IN-303",
+                    "Television",
+                    8,
+                    120,
+                    deliveryAddress3,
+                    "Germany",
+                    100
+                );
+
+
+            deliveryCenter.AddShipment(standardShipment);
+            deliveryCenter.AddShipment(expressShipment);
+            deliveryCenter.AddShipment(internationalShipment);
+
+
+            Console.WriteLine();
+            Console.WriteLine("========================================");
+            Console.WriteLine("            All Shipments");
+            Console.WriteLine("========================================");
+
+            deliveryCenter.PrintAllShipments();
+
+
+            Console.WriteLine();
+            Console.WriteLine("========================================");
+            Console.WriteLine("        Shipment Details");
+            Console.WriteLine("========================================");
+
+            Console.WriteLine();
+            Console.WriteLine("----------- Standard Shipment -----------");
+            DeliveryHelper.PrintShipmentDetails(standardShipment);
+
+            Console.WriteLine();
+            Console.WriteLine("------------ Express Shipment ------------");
+            DeliveryHelper.PrintShipmentDetails(expressShipment);
+
+            Console.WriteLine();
+            Console.WriteLine("--------- International Shipment ---------");
+            DeliveryHelper.PrintShipmentDetails(internationalShipment);
+
+
+            Console.WriteLine();
+            Console.WriteLine("========================================");
+            Console.WriteLine("          Update Weight Test");
+            Console.WriteLine("========================================");
+
+            standardShipment.UpdateWeight(5);
+
+            Console.WriteLine("After first UpdateWeight:");
+            standardShipment.PrintShipment();
+
+            Console.WriteLine();
+            Console.WriteLine("----------------------------------------");
+            Console.WriteLine();
+
+            standardShipment.UpdateWeight(5, 2);
+
+            Console.WriteLine("After second UpdateWeight:");
+            standardShipment.PrintShipment();
+
+
+            Console.WriteLine();
+            Console.WriteLine("========================================");
+            Console.WriteLine("        Mixed Shipment Array");
+            Console.WriteLine("========================================");
+
+            Shipment[] shipments = {standardShipment , expressShipment , internationalShipment};
+
+            foreach (Shipment shipment in shipments)
+            {
+                shipment.PrintShipment();
+
+                Console.WriteLine();
+                Console.WriteLine("----------------------------------------");
+                Console.WriteLine();
+            }
+
+
+
         }
     }
 }
